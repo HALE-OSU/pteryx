@@ -1,12 +1,13 @@
 #include <cstdint>
 #include <cstdlib>
+#include <string>
 
 class Filesystem {
    public:
-    void initialize();
+    static void initialize();
 
     const char* loadConfiguration();
 
-    // void logData(String data);
-    // void logData(uint32_t moduleId, uint8_t* data, size_t dataLength);
+    static void logError(std::string message);
+    static void logCrash(std::string message);
 };
