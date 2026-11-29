@@ -14,7 +14,7 @@ NetworkController networkController;
 
 void setup() {
     stack.load_configuration();
-    printf("%s\n", Time::getTimestampString());
+    printf("%s\n", Time::getTimestampString().c_str());
     networkController.setup();
 }
 
