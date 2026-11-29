@@ -1,0 +1,36 @@
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+class Module {
+   private:
+   public:
+    virtual ~Module() = default;
+
+    /** Checks if the module should update or send a data packet. If so, calls
+     * runModule() and sends a data packet. */
+    void loop();
+
+    /** Sets up any hardware devices used by this module */
+    virtual void setup() = 0;
+
+    /** Updates this module */
+    virtual void runModule() = 0;
+
+    virtual void loadConfiguration() = 0;
+
+    /** Writes this module's latest readings into packetOut as the payload of a
+     * sensor packet.
+     *
+     * @param packetOut - the buffer to write into
+     * @param maxSize - how many bytes are available at packetOut. Writing more
+     * than this overruns the caller's buffer, so a module that needs more room
+     * must write nothing and return 0.
+     *
+     * @returns the number of bytes written, or 0 if there is nothing to send */
+    virtual size_t generateSensorPacket(uint8_t* packetOut, size_t maxSize) = 0;
+
+    virtual void receiveActuationPacket(const uint8_t* packet,
+                                        size_t packetSize) = 0;
+};
