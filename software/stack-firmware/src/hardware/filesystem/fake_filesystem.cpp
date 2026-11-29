@@ -2,8 +2,8 @@
 #include "time/time.h"
 #include "version_info.h"
 
-std::ofstream Filesystem::dataLog = nullptr;
-std::ofstream Filesystem::errorLog = nullptr;
+std::ofstream Filesystem::dataLog;
+std::ofstream Filesystem::errorLog;
 std::string Filesystem::logDir = "";
 
 void Filesystem::initialize() {
