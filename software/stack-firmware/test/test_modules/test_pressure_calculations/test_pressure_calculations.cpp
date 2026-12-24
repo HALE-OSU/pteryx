@@ -1,7 +1,7 @@
 #undef UNITY_INCLUDE_CONFIG_H
 #include <unity.h>
 
-#include "pressure_transducer/pressure_calculations.h"
+#include "utils/pressure_calculations/pressure_calculations.h"
 
 void setUp(void) {}
 void tearDown(void) {}

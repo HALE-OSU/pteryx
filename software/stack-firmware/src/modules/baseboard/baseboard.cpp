@@ -86,3 +86,10 @@ void Baseboard::run() {
     SerialLogger::removeIndent();
     SerialLogger::printLine("[Baseboard]: Loop End");
 }
+
+size_t Baseboard::generateSensorPacket(uint8_t* packetOut, size_t maxSize) {
+    return 0;
+}
+
+void Baseboard::receiveActuationPacket(const uint8_t* packet,
+                                       size_t packetSize) {}

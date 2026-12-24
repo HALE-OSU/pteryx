@@ -19,6 +19,12 @@ enum class PteryxPacketType : uint8_t {
     COMMAND = 2,
 };
 
+/** Payload of a COMMAND packet. Never renumber, only append. */
+enum class PteryxCommand : uint8_t {
+    PING = 0,
+    PONG = 1,
+};
+
 /** moduleId value meaning "this packet is for the stack itself, not for any one
  * module". Modules are numbered from 0, so the top of the range is free. */
 constexpr uint8_t PTERYX_STACK_MODULE_ID = 0xFF;

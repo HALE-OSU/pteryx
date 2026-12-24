@@ -2,29 +2,35 @@
 #include <Arduino.h>
 #endif
 
-#include "baseboard.h"
+#include "baseboard/baseboard.h"
 #include "networking/network_controller/network_controller.h"
 
 #include <cstring>
 
 #include "time/time.h"
 
-Baseboard baseboard;
+Baseboard baseboard(0, ModuleType::BASEBOARD, {});
 NetworkController networkController;
 
 void setup() {
     baseboard.setup();
     printf("%s\n", Time::getTimestampString().c_str());
     networkController.setup();
+
+    networkController.registerCommandPacketCallback(
+        PTERYX_STACK_MODULE_ID, [](PteryxCommand command) {
+            if (command == PteryxCommand::PING) {
+                networkController.sendCommand(PTERYX_STACK_MODULE_ID,
+                                              PteryxCommand::PONG);
+            }
+        });
 }
 
 void loop() {
-    stack.loop();
+    baseboard.loop();
     networkController.loop();
 
     // TODO: placeholder traffic until modules generate their own packets
-    networkController.sendCommand(PTERYX_STACK_MODULE_ID, 1);
-
     const char* message = "HELLO, WORLD!";
     networkController.sendSensorPacket(
         1, reinterpret_cast<const uint8_t*>(message), strlen(message));

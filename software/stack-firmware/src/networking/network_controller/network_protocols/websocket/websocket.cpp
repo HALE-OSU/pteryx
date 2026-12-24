@@ -28,13 +28,14 @@ void Websocket::setup() {
     // ws->send("hello from native sim");
 }
 
-void Websocket::loop() {
+void Websocket::loop(
+    const std::function<void(const uint8_t*, size_t)>& onPacket) {
     if (!ws) return;
 
     if (ws->getReadyState() != WebSocket::CLOSED) {
         ws->poll(100);  // ms timeout
-        ws->dispatch([](const std::string& msg) {
-            printf("received: %s\n", msg.c_str());
+        ws->dispatchBinary([&](const std::vector<uint8_t>& packet) {
+            onPacket(packet.data(), packet.size());
         });
     }
 }

@@ -1,11 +1,15 @@
 #include "limit_switch.h"
 
+#include <algorithm>
+
 #include "serial_logger/serial_logger.h"
 
 LimitSwitchModule::LimitSwitchModule(
     uint8_t id, ModuleType type,
     LimitSwitchChannel channels[LIMIT_SWITCH_CHANNELS])
-    : Module(id, type), channels(channels) {}
+    : Module(id, type) {
+    std::copy(channels, channels + LIMIT_SWITCH_CHANNELS, this->channels);
+}
 
 void LimitSwitchModule::setup() {
     // TODO: call the ioExpander.initialize() function

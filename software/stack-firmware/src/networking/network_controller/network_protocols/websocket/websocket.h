@@ -2,6 +2,7 @@
 
 #include <cstdio>
 #include <cstdint>
+#include <functional>
 #include <string>
 #include "easywsclient.hpp"
 
@@ -18,7 +19,8 @@ class Websocket {
 
    public:
     void setup();
-    void loop();
+    void loop(
+        const std::function<void(const uint8_t*, size_t)>& onPacket);
 
     void send(const uint8_t* data, size_t packetSize);
 };
