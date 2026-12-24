@@ -1,5 +1,5 @@
 /**
- * Decoder for the Pteryx packet format produced by the stack firmware.
+ * Encoder and decoder for the Pteryx packet format used by the stack firmware.
  *
  * This mirrors stack-firmware/src/networking/network_controller/packet_builder.
  * If the format changes there, it has to change here too.
@@ -13,12 +13,19 @@
 
 export const PTERYX_PACKET_HEADER_SIZE = 5;
 export const PTERYX_PACKET_CRC_SIZE = 2;
+export const MAX_PTERYX_PACKET_SIZE = 65535;
 
 /** Must match PteryxPacketType in packet.h. */
 export enum PteryxPacketType {
   SENSOR = 0,
   ACTUATOR = 1,
   COMMAND = 2,
+}
+
+/** Must match PteryxCommand in packet.h. */
+export enum PteryxCommand {
+  PING = 0,
+  PONG = 1,
 }
 
 /** moduleId meaning "for the stack itself, not for any one module". */
@@ -47,6 +54,38 @@ export function crc16CcittFalse(data: Uint8Array): number {
 }
 
 export class PteryxPacketError extends Error {}
+
+export function encodePteryxPacket(packet: PteryxPacket): Buffer {
+  const crcOffset = PTERYX_PACKET_HEADER_SIZE + packet.payload.length;
+  const size = crcOffset + PTERYX_PACKET_CRC_SIZE;
+
+  if (size > MAX_PTERYX_PACKET_SIZE) {
+    throw new PteryxPacketError(`Packet would be ${size} bytes, too large to send`);
+  }
+
+  const buffer = Buffer.alloc(size);
+  buffer.writeUInt8(packet.packetType, 0);
+  buffer.writeUInt8(packet.stackId, 1);
+  buffer.writeUInt8(packet.moduleId, 2);
+  buffer.writeUInt16LE(packet.payload.length, 3);
+  packet.payload.copy(buffer, PTERYX_PACKET_HEADER_SIZE);
+  buffer.writeUInt16LE(crc16CcittFalse(buffer.subarray(0, crcOffset)), crcOffset);
+
+  return buffer;
+}
+
+export function encodeCommand(
+  stackId: number,
+  moduleId: number,
+  command: PteryxCommand
+): Buffer {
+  return encodePteryxPacket({
+    packetType: PteryxPacketType.COMMAND,
+    stackId,
+    moduleId,
+    payload: Buffer.from([command]),
+  });
+}
 
 /**
  * Decodes one Pteryx packet.
