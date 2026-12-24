@@ -2,18 +2,18 @@
 #include <Arduino.h>
 #endif
 
-#include "pteryx_stack.h"
+#include "baseboard.h"
 #include "networking/network_controller/network_controller.h"
 
 #include <cstring>
 
 #include "time/time.h"
 
-PteryxStack stack;
+Baseboard baseboard;
 NetworkController networkController;
 
 void setup() {
-    stack.load_configuration();
+    baseboard.setup();
     printf("%s\n", Time::getTimestampString().c_str());
     networkController.setup();
 }

@@ -1,18 +1,20 @@
-#include "pteryx_stack.h"
+#include "baseboard.h"
 #include "serial_logger/serial_logger.h"
 
-#include <ArduinoJson.h>
+// #include <ArduinoJson.h>
 
 #include <iostream>
 #include <fstream>
 #include <string>
 #include "filesystem/filesystem.h"
-#include "config_loader/config_loader.h"
 
 #include <iostream>
 
-void PteryxStack::load_configuration() {
-    SerialLogger::printLine("[Pteryx Stack]: Configuration Begin");
+Baseboard::Baseboard(uint8_t id, ModuleType type, std::vector<Module*> modules)
+    : Module(id, type), modules(modules) {}
+
+void Baseboard::setup() {
+    SerialLogger::printLine("[Baseboard]: Configuration Begin");
     SerialLogger::addIndent();
 
     Filesystem::initialize();
@@ -71,16 +73,16 @@ void PteryxStack::load_configuration() {
     SerialLogger::printLine("[Example Module 2]: Configuring");
 
     SerialLogger::removeIndent();
-    SerialLogger::printLine("[Pteryx Stack]: Configuration End");
+    SerialLogger::printLine("[Baseboard]: Configuration End");
 }
 
-void PteryxStack::loop() {
-    SerialLogger::printLine("[Pteryx Stack]: Loop Begin");
+void Baseboard::run() {
+    SerialLogger::printLine("[Baseboard]: Loop Begin");
     SerialLogger::addIndent();
 
     SerialLogger::printLine("[Example Module 1]: Updating");
     SerialLogger::printLine("[Example Module 2]: Updating");
 
     SerialLogger::removeIndent();
-    SerialLogger::printLine("[Pteryx Stack]: Loop End");
+    SerialLogger::printLine("[Baseboard]: Loop End");
 }

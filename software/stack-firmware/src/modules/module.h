@@ -2,10 +2,15 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "defs.h"
 
 class Module {
    private:
+    uint8_t id;
+    ModuleType type;
+
    public:
+    Module(uint8_t id, ModuleType type);
     virtual ~Module() = default;
 
     /** Checks if the module should update or send a data packet. If so, calls
@@ -16,9 +21,7 @@ class Module {
     virtual void setup() = 0;
 
     /** Updates this module */
-    virtual void runModule() = 0;
-
-    virtual void loadConfiguration() = 0;
+    virtual void run() = 0;
 
     /** Writes this module's latest readings into packetOut as the payload of a
      * sensor packet.

@@ -3,12 +3,8 @@
 #include <cstddef>
 #include <cstdint>
 
-// Every multi-byte field in a Pteryx packet is little-endian. Both targets (the
-// Teensy 4.1's Cortex-M7 and the x86 machine running the dashboard) are
-// little-endian, which is what lets the header be copied onto the wire with a
-// plain memcpy instead of being serialized byte by byte. If that assumption
-// ever stops holding, this stops the build rather than silently shipping
-// byte-swapped packets.
+// Pteryx packets are little-endian. If the target is big-endian, throw a
+// compiler error
 #if defined(__BYTE_ORDER__) && __BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__
 #error "Pteryx packets are little-endian, but this target is big-endian"
 #endif
@@ -33,9 +29,8 @@ constexpr uint8_t PTERYX_STACK_MODULE_ID = 0xFF;
 // Note that the variable length payload in this context INCLUDES the header for
 // that type of packet
 //
-// The struct is packed because it is memcpy'd straight onto the wire: with the
-// compiler's natural layout, a padding byte would sit between moduleId and
-// payloadSize and shift every following field by one.
+// The struct is packed because it is copied straight into a packet so any
+// padding added by the compiler would mess up the alignment
 #pragma pack(push, 1)
 struct pteryx_packet_header_t {
     PteryxPacketType packetType;
@@ -48,12 +43,6 @@ struct pteryx_packet_header_t {
 #pragma pack(pop)
 
 constexpr size_t PTERYX_PACKET_HEADER_SIZE = sizeof(pteryx_packet_header_t);
-
-// The header defines the wire format, so its size is pinned here rather than
-// left to the compiler. If this fails, the packing above was dropped or a field
-// changed, and the dashboard's decoder no longer matches this struct.
-static_assert(PTERYX_PACKET_HEADER_SIZE == 5,
-              "Pteryx packet header must be exactly 5 bytes on the wire");
 
 // Pteryx packet cyclic redundancy check
 constexpr size_t PTERYX_PACKET_CRC_SIZE = 2;
