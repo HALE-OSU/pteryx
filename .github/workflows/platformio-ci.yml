@@ -1,4 +1,4 @@
-name: PlatformIO CI
+name: Stack Firmware Build & Test
 
 on:
   push:
@@ -26,12 +26,13 @@ jobs:
           path: |
             ~/.platformio
             ~/.cache/pip
-          key: ${{ runner.os }}-pio-${{ hashFiles('stack-firmware/platformio.ini') }}
+            software/stack-firmware/.pio/libdeps
+          key: ${{ runner.os }}-pio-${{ hashFiles('software/stack-firmware/platformio.ini') }}
           restore-keys: |
             ${{ runner.os }}-pio-
 
       - name: Install PlatformIO
-        run: pip install --upgrade platformio
+        run: pip install "platformio==6.1.*"
 
       - name: Run unit tests
         run: pio test -e test

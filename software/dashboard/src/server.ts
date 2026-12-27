@@ -3,6 +3,9 @@ import { WebSocketServer, WebSocket } from "ws";
 import {
   decodePteryxPacket,
   describePteryxPacket,
+  encodeCommand,
+  PTERYX_STACK_MODULE_ID,
+  PteryxCommand,
   PteryxPacketError,
 } from "./pteryxPacket.js";
 
@@ -32,7 +35,7 @@ wss.on("connection", (ws: WebSocket) => {
     console.log("Client disconnected.");
   });
 
-  ws.send("Welcome to the WebSocket server!");
+  ws.send(encodeCommand(0, PTERYX_STACK_MODULE_ID, PteryxCommand.PING));
 });
 
 console.log("WebSocket server is running on ws://localhost:8080");

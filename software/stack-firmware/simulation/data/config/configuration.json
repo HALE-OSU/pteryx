@@ -1,0 +1,16 @@
+{
+  "stack_id": 0,
+  "modules": [
+    {
+      "id": 1,
+      "type": "LIMIT_SWITCH",
+      "update_rate_hz": 10,
+      "channels": [
+        { "inverted": false },
+        { "inverted": false },
+        { "inverted": true },
+        { "inverted": true }
+      ]
+    }
+  ]
+}

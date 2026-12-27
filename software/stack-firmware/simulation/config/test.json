@@ -1,0 +1,775 @@
+{
+  "name": "HELLO THIS IS MY NAME",
+  "modules": [
+    {
+      "type": "PT_V1",
+      "name": "Engine PTs",
+      "update_rate_hz": 100,
+      "channels": [
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        }
+      ]
+    },
+    {
+      "type": "PT_V1",
+      "name": "Engine PTs",
+      "update_rate_hz": 100,
+      "channels": [
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        }
+      ]
+    },
+    {
+      "type": "PT_V1",
+      "name": "Engine PTs",
+      "update_rate_hz": 100,
+      "channels": [
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        }
+      ]
+    },
+    {
+      "type": "PT_V1",
+      "name": "Engine PTs",
+      "update_rate_hz": 100,
+      "channels": [
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        }
+      ]
+    },
+    {
+      "type": "PT_V1",
+      "name": "Engine PTs",
+      "update_rate_hz": 100,
+      "channels": [
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        }
+      ]
+    },
+    {
+      "type": "PT_V1",
+      "name": "Engine PTs",
+      "update_rate_hz": 100,
+      "channels": [
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        }
+      ]
+    },
+    {
+      "type": "PT_V1",
+      "name": "Engine PTs",
+      "update_rate_hz": 100,
+      "channels": [
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        }
+      ]
+    },
+    {
+      "type": "PT_V1",
+      "name": "Engine PTs",
+      "update_rate_hz": 100,
+      "channels": [
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        }
+      ]
+    },
+    {
+      "type": "PT_V1",
+      "name": "Engine PTs",
+      "update_rate_hz": 100,
+      "channels": [
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        }
+      ]
+    },
+    {
+      "type": "PT_V1",
+      "name": "Engine PTs",
+      "update_rate_hz": 100,
+      "channels": [
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        },
+        {
+          "name": "N-PT-204",
+          "linear_calibration": 100,
+          "constant_calibration": 12.1034,
+          "other_field": "TEST TEST TEST",
+          "other_field_2": "TEST TEST TEST"
+        }
+      ]
+    }
+  ]
+}
