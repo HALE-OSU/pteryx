@@ -8,14 +8,24 @@ class Module {
    private:
     uint8_t id;
     ModuleType type;
+    uint32_t updateIntervalMs = 0;
+    uint32_t lastUpdateTime = 0;
 
    public:
     Module(uint8_t id, ModuleType type);
     virtual ~Module() = default;
 
-    /** Checks if the module should update or send a data packet. If so, calls
-     * runModule() and sends a data packet. */
-    void loop();
+    uint8_t getId() const {
+        return id;
+    }
+
+    void setUpdateInterval(uint32_t intervalMs) {
+        updateIntervalMs = intervalMs;
+    }
+
+    /** Calls run() if the update interval has passed.
+     * @returns true if run() was called */
+    bool loop();
 
     /** Sets up any hardware devices used by this module */
     virtual void setup() = 0;

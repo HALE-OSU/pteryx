@@ -26,6 +26,11 @@ export enum PteryxPacketType {
 export enum PteryxCommand {
   PING = 0,
   PONG = 1,
+  SET_CONFIG = 2,
+  GET_CONFIG = 3,
+  CONFIG = 4,
+  ACK = 5,
+  NACK = 6,
 }
 
 /** moduleId meaning "for the stack itself, not for any one module". */
@@ -77,13 +82,14 @@ export function encodePteryxPacket(packet: PteryxPacket): Buffer {
 export function encodeCommand(
   stackId: number,
   moduleId: number,
-  command: PteryxCommand
+  command: PteryxCommand,
+  data: Buffer = Buffer.alloc(0)
 ): Buffer {
   return encodePteryxPacket({
     packetType: PteryxPacketType.COMMAND,
     stackId,
     moduleId,
-    payload: Buffer.from([command]),
+    payload: Buffer.concat([Buffer.from([command]), data]),
   });
 }
 

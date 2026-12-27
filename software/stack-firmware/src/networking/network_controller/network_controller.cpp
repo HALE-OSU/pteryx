@@ -1,11 +1,14 @@
 #include "network_controller.h"
 
+#include <vector>
+
 #include "packet_builder/packet_parser.h"
 #include "serial_logger/serial_logger.h"
 
 void NetworkController::setup() {
+    can.setup();
+
 #ifdef ENV_TEENSY
-    // TODO: CAN communication
     // TODO: Web dashboard communication over USB
 #endif
 
@@ -15,8 +18,23 @@ void NetworkController::setup() {
 }
 
 void NetworkController::loop() {
+    if (!can.transmit()) {
+        SerialLogger::logError(
+            "[Networking]: CAN bus is not responding, dropped unsent packets");
+    }
+
+    const bool received = can.receive(
+        [this](const pteryx_packet_header_t& header) {
+            return accepts(header);
+        },
+        [this](const uint8_t* packet, size_t packetSize) {
+            receivePacket(packet, packetSize);
+        });
+    if (!received) {
+        SerialLogger::logError("[Networking]: Lost part of a CAN packet");
+    }
+
 #ifdef ENV_TEENSY
-    // TODO: CAN communication
     // TODO: Web dashboard communication over USB
 #endif
 
@@ -25,6 +43,13 @@ void NetworkController::loop() {
         receivePacket(packet, packetSize);
     });
 #endif
+}
+
+bool NetworkController::accepts(const pteryx_packet_header_t& header) const {
+    if (header.packetType == PteryxPacketType::SENSOR) {
+        return sensorCallbacks.count({header.stackId, header.moduleId}) > 0;
+    }
+    return header.stackId == stackId;
 }
 
 void NetworkController::receivePacket(const uint8_t* packet,
@@ -37,19 +62,24 @@ void NetworkController::receivePacket(const uint8_t* packet,
         return;
     }
 
-    if (header.stackId != stackId) return;
+    if (!accepts(header)) return;
 
-    if (header.packetType == PteryxPacketType::ACTUATOR) {
+    if (header.packetType == PteryxPacketType::SENSOR) {
+        sensorCallbacks[{header.stackId, header.moduleId}](payload,
+                                                           header.payloadSize);
+        return;
+    } else if (header.packetType == PteryxPacketType::ACTUATOR) {
         auto callback = actuatorCallbacks.find(header.moduleId);
         if (callback != actuatorCallbacks.end()) {
             callback->second(payload, header.payloadSize);
             return;
         }
     } else if (header.packetType == PteryxPacketType::COMMAND &&
-               header.payloadSize == 1) {
+               header.payloadSize >= 1) {
         auto callback = commandCallbacks.find(header.moduleId);
         if (callback != commandCallbacks.end()) {
-            callback->second(static_cast<PteryxCommand>(payload[0]));
+            callback->second(static_cast<PteryxCommand>(payload[0]),
+                             payload + 1, header.payloadSize - 1);
             return;
         }
     }
@@ -58,8 +88,8 @@ void NetworkController::receivePacket(const uint8_t* packet,
                            std::to_string(header.moduleId));
 }
 
-void NetworkController::sendPacket(uint8_t moduleId,
-                                   PteryxPacketType packetType,
+void NetworkController::sendPacket(PteryxPacketType packetType,
+                                   uint8_t targetStackId, uint8_t moduleId,
                                    const uint8_t* payload, size_t payloadSize) {
     if (payloadSize > MAX_PACKET_PAYLOAD_SIZE) {
         SerialLogger::logError(
@@ -71,7 +101,7 @@ void NetworkController::sendPacket(uint8_t moduleId,
 
     pteryx_packet_header_t header;
     header.packetType = packetType;
-    header.stackId = stackId;
+    header.stackId = targetStackId;
     header.moduleId = moduleId;
     header.payloadSize = static_cast<uint16_t>(payloadSize);
 
@@ -85,8 +115,11 @@ void NetworkController::sendPacket(uint8_t moduleId,
         return;
     }
 
+    if (!can.send(stackId, packet, packetSize)) {
+        SerialLogger::logError("[Networking]: CAN queue is full");
+    }
+
 #ifdef ENV_TEENSY
-    // TODO: CAN communication
     // TODO: Web dashboard communication over USB
 #endif
 
@@ -98,20 +131,37 @@ void NetworkController::sendPacket(uint8_t moduleId,
 void NetworkController::sendSensorPacket(uint8_t moduleId,
                                          const uint8_t* payload,
                                          size_t payloadSize) {
-    sendPacket(moduleId, PteryxPacketType::SENSOR, payload, payloadSize);
+    sendPacket(PteryxPacketType::SENSOR, stackId, moduleId, payload,
+               payloadSize);
 }
 
-void NetworkController::sendActuatorPacket(uint8_t moduleId,
+void NetworkController::sendActuatorPacket(uint8_t targetStackId,
+                                           uint8_t moduleId,
                                            const uint8_t* payload,
                                            size_t payloadSize) {
-    sendPacket(moduleId, PteryxPacketType::ACTUATOR, payload, payloadSize);
+    sendPacket(PteryxPacketType::ACTUATOR, targetStackId, moduleId, payload,
+               payloadSize);
 }
 
-void NetworkController::sendCommand(uint8_t moduleId, PteryxCommand command) {
+void NetworkController::sendCommand(uint8_t targetStackId, uint8_t moduleId,
+                                    PteryxCommand command, const uint8_t* data,
+                                    size_t dataSize) {
     SerialLogger::printLine("[Networking]: Sending Command");
 
-    const uint8_t payload = static_cast<uint8_t>(command);
-    sendPacket(moduleId, PteryxPacketType::COMMAND, &payload, 1);
+    std::vector<uint8_t> payload = {static_cast<uint8_t>(command)};
+    payload.insert(payload.end(), data, data + dataSize);
+    sendPacket(PteryxPacketType::COMMAND, targetStackId, moduleId,
+               payload.data(), payload.size());
+}
+
+void NetworkController::sendReply(PteryxCommand reply, const uint8_t* data,
+                                  size_t dataSize) {
+    sendCommand(stackId, PTERYX_STACK_MODULE_ID, reply, data, dataSize);
+}
+
+void NetworkController::registerSensorPacketCallback(
+    uint8_t sourceStackId, uint8_t moduleId, SensorPacketCallback callback) {
+    sensorCallbacks[{sourceStackId, moduleId}] = callback;
 }
 
 void NetworkController::registerActuatorPacketCallback(

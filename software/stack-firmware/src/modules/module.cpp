@@ -1,11 +1,14 @@
 #include "module.h"
 
+#include "time/time.h"
+
 Module::Module(uint8_t id, ModuleType type) : id(id), type(type) {}
 
-void Module::loop() {
-    // FOR NOW: calls run() every time
-    // FUTURE: we will allow different types of modules to have
-    // different min update intervals
+bool Module::loop() {
+    const uint32_t now = Time::getMillis();
+    if (now - lastUpdateTime < updateIntervalMs) return false;
 
+    lastUpdateTime = now;
     run();
+    return true;
 }

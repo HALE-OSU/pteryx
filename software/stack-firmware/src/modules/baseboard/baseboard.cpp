@@ -1,90 +1,100 @@
 #include "baseboard.h"
-#include "serial_logger/serial_logger.h"
 
-// #include <ArduinoJson.h>
-
-#include <iostream>
-#include <fstream>
 #include <string>
+#include <utility>
+
 #include "filesystem/filesystem.h"
+#include "serial_logger/serial_logger.h"
+#include "utils/config_parser/config_parser.h"
 
-#include <iostream>
+constexpr size_t MAX_SENSOR_PAYLOAD_SIZE = 1024;
 
-Baseboard::Baseboard(uint8_t id, ModuleType type, std::vector<Module*> modules)
-    : Module(id, type), modules(modules) {}
+Baseboard::Baseboard(uint8_t id, ModuleType type, NetworkController& network)
+    : Module(id, type), network(network) {}
 
 void Baseboard::setup() {
     SerialLogger::printLine("[Baseboard]: Configuration Begin");
     SerialLogger::addIndent();
 
     Filesystem::initialize();
-    // TODO: config loading and error handling
-    // auto config = Filesystem::loadConfiguration();
 
-    // ConfigLoader configLoader;
-    // configLoader.begin();
-    // configLoader.writeConfig("HELLO, WORLD");
-    // std::string config = configLoader.readConfig();
-
-    // std::cout << "CONFIG: " << config << std::endl;
-
-    // std::ifstream file("test.txt");
-
-    // if (!file.is_open()) {
-    //     std::cerr << "Failed to open file\n";
-    //     return;
-    // }
-
-    // std::string content((std::istreambuf_iterator<char>(file)),
-    //                     std::istreambuf_iterator<char>());
-
-    // JsonDocument doc;
-    // // const char* json =
-    // //
-    // "{\"sensor\":\"gps\",\"time\":1351824120,\"data\":[48.756080,2.302038]"
-    // //     "}";
-
-    // // Deserialize the JSON document
-    // /DeserializationError error = deserializeJson(doc, content.c_str());
-
-    // // Test if parsing succeeds
-    // if (error) {
-    //     SerialLogger::print("deserializeJson() failed: ");
-    //     SerialLogger::print(error.c_str());
-    //     return;
-    // }
-
-    // // Fetch the values
-    // //
-    // // Most of the time, you can rely on the implicit casts.
-    // // In other case, you can do doc["time"].as<long>();
-    // const char* sensor = doc["sensor"];
-    // long time = doc["time"];
-    // double latitude = doc["data"][0];
-    // double longitude = doc["data"][1];
-
-    // // Print the values
-    // SerialLogger::printLine(sensor);
-    // SerialLogger::printLine(std::to_string(time));
-    // SerialLogger::printLine(std::to_string(latitude));
-    // SerialLogger::printLine(std::to_string(longitude));
-
-    SerialLogger::printLine("[Example Module 1]: Configuring");
-    SerialLogger::printLine("[Example Module 2]: Configuring");
+    network.registerCommandPacketCallback(
+        PTERYX_STACK_MODULE_ID,
+        [this](PteryxCommand command, const uint8_t* data, size_t dataSize) {
+            receiveCommand(command, data, dataSize);
+        });
+    loadConfig();
 
     SerialLogger::removeIndent();
     SerialLogger::printLine("[Baseboard]: Configuration End");
 }
 
+void Baseboard::loadConfig() {
+    StackConfig config;
+
+    if (!configLoader.begin() ||
+        !ConfigParser::parse(configLoader.readConfig(), config)) {
+        SerialLogger::logError(
+            "[Baseboard]: No valid configuration, running as stack 0 with no "
+            "modules");
+        return;
+    }
+
+    network.setStackId(config.stackId);
+    for (std::unique_ptr<Module>& module : config.modules) {
+        addModule(std::move(module));
+    }
+}
+
+void Baseboard::addModule(std::unique_ptr<Module> module) {
+    module->setup();
+    network.registerActuatorPacketCallback(
+        module->getId(),
+        [target = module.get()](const uint8_t* payload, size_t payloadSize) {
+            target->receiveActuationPacket(payload, payloadSize);
+        });
+    modules.push_back(std::move(module));
+}
+
 void Baseboard::run() {
-    SerialLogger::printLine("[Baseboard]: Loop Begin");
-    SerialLogger::addIndent();
+    uint8_t payload[MAX_SENSOR_PAYLOAD_SIZE];
 
-    SerialLogger::printLine("[Example Module 1]: Updating");
-    SerialLogger::printLine("[Example Module 2]: Updating");
+    for (std::unique_ptr<Module>& module : modules) {
+        if (!module->loop()) continue;
 
-    SerialLogger::removeIndent();
-    SerialLogger::printLine("[Baseboard]: Loop End");
+        const size_t size =
+            module->generateSensorPacket(payload, sizeof(payload));
+        if (size > 0) network.sendSensorPacket(module->getId(), payload, size);
+    }
+}
+
+void Baseboard::receiveCommand(PteryxCommand command, const uint8_t* data,
+                               size_t dataSize) {
+    const uint8_t commandCode = static_cast<uint8_t>(command);
+
+    if (command == PteryxCommand::PING) {
+        network.sendReply(PteryxCommand::PONG);
+    } else if (command == PteryxCommand::SET_CONFIG) {
+        // Takes effect the next time the stack starts
+        const std::string json(reinterpret_cast<const char*>(data), dataSize);
+        StackConfig config;
+        const bool saved = ConfigParser::parse(json, config) &&
+                           configLoader.writeConfig(json);
+        network.sendReply(saved ? PteryxCommand::ACK : PteryxCommand::NACK,
+                          &commandCode, 1);
+    } else if (command == PteryxCommand::GET_CONFIG) {
+        const std::string json = configLoader.readConfig();
+        if (json.empty()) {
+            network.sendReply(PteryxCommand::NACK, &commandCode, 1);
+        } else {
+            network.sendReply(PteryxCommand::CONFIG,
+                              reinterpret_cast<const uint8_t*>(json.data()),
+                              json.size());
+        }
+    } else {
+        SerialLogger::logError("[Baseboard]: Unknown command " +
+                               std::to_string(commandCode));
+    }
 }
 
 size_t Baseboard::generateSensorPacket(uint8_t* packetOut, size_t maxSize) {
